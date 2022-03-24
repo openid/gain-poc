@@ -1,0 +1,39 @@
+image: atlassian/default-image:2
+
+pipelines:
+  default:
+    - step:
+        name: build
+        services:
+          - docker
+        script:
+          - docker run -v `pwd`:/data danielfett/markdown2rfc gain-poc-oidc4ida-profile.md
+          - mv gain-poc-oidc4ida-profile-*.html gain-poc-oidc4ida-profile.html
+        artifacts:
+          - '*.html'
+  branches:
+    main:
+      - step:
+          name: build
+          services:
+            - docker
+          script:
+            - docker run -v `pwd`:/data danielfett/markdown2rfc gain-poc-oidc4ida-profile.md
+            - mv gain-poc-oidc4ida-profile-*.html gain-poc-oidc4ida-profile.html
+          artifacts:
+            - '*.html'
+      - step:
+          name: publish
+          clone:
+            enabled: false
+          script:
+            - git config --global user.email "pipeline@bitbucket.org"
+            - git config --global user.name "Bitbucket GAIN Pipeline"
+            - git config --global push.default simple
+            - git clone git@bitbucket.org:openid/openid.bitbucket.io.git
+            - mkdir -p openid.bitbucket.io/gain-poc
+            - cp *.html openid.bitbucket.io/gain-poc/
+            - cd openid.bitbucket.io/gain-poc
+            - git add *
+            - git commit -m "Automatic update of GAIN POC drafts by pipeline"
+            - git push origin master
