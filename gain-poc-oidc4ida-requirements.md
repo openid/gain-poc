@@ -78,22 +78,24 @@ It is anticipated that many Governance bodies or their agents or other intermedi
 
 
 ## Functional Requirements
-GAIN RP & IDP Metadata
+__GAIN RP & IDP Metadata__
 
 * Find available IDPs 
 > * During user dialog
 > * Constant survey of the available IDPs in the network
-Find available RPs
-Sync data to IDPs (even with filter)
-As a RP, I want to find out whether a certain IDP supports my use case: Find out capabilities of other participants (including supported interfaces/protocols)
-Find out attributes and entitlements of participants (in a trustworthy manner), e.g. name, domain/address, endpoints, supported trust framework(s), ToS, privacy notice, permission to use certain services 
-Be able to authenticate other participants
+* Find available RPs
+> * Sync data to IDPs (even with filter)
+* As a RP, I want to find out whether a certain IDP supports my use case: * Find out capabilities of other participants (including supported interfaces/protocols)
+* Find out attributes and entitlements of participants (in a trustworthy manner), e.g. name, domain/address, endpoints, supported trust framework(s), ToS, privacy notice, permission to use certain services 
+* Be able to authenticate other participants
 authentication credential lifecycle management (e.g. key rotation) shall be supported 
-Be able to detect suspension and removal of participants
-Anyone should be able to build an IDP chooser on top of the metadata
-Functionality to upload attributes and entitlements
+* Be able to detect suspension and removal of participants
+* Anyone should be able to build an IDP chooser on top of the metadata
+* Functionality to upload attributes and entitlements
 
-Security posture attributes?(e.g. compromised key)
+Security posture attributes?
+* compromised key
+* access revoked
 
 Price metadata attributes (potentially with differing pricing per attribute, bundle of attributes, market, or other dimensions)
 
@@ -103,7 +105,8 @@ Allow IDPs & RPs to find out information about each other
 
 
 
-Alternative grouping:
+__Alternative grouping__
+
 Network trust establishment
 - establish close circle of participants
 - establish a way for participants to understand that a participants is “trusted” and a part of the network
@@ -121,21 +124,23 @@ Transaction
 - optional IDP chooser component
 - billing
 
-Question of whether access to the RP and/or IDP metadata should have access controlled in some way
-Suggestion that commercial arrangement metadata should be kept confidential
-Participant information:
-General (participation in the network disclosed) - public? Business relationships?
-Connectivity details - public?
-AuthZ server metadata etc
-Commercial info (pricing and etc) - confidential discovery
+__Notes__
+- Question of whether access to the RP and/or IDP metadata should have access controlled in some way
+- Suggestion that commercial arrangement metadata should be kept confidential
 
-Availability monitoring could be part of this or separate
+__Participant information__
+- General (participation in the network disclosed) - public? Business relationships?
+- Connectivity details - public?
+- AuthZ server metadata etc
+- Commercial info (pricing and etc) - confidential discovery?
 
-Key Journeys
-As a newly authorized IDP/IIP I need to have my metadata added to the metadata directory
-As a newly authorized RP I need to have my metadata added to the metadata directory
-As a network member I need to be confident that changes to another organization’s metadata are made in a clearly defined timely fashion
-As a network member I need to be confident that removals of other organization’s metadata is removed when necessary and in a clearly defined timely fashion
+- Availability monitoring could be part of this or separate
+
+__Key Journeys__
+- As a newly authorized IDP/IIP I need to have my metadata added to the metadata directory
+- As a newly authorized RP I need to have my metadata added to the metadata directory
+- As a network member I need to be confident that changes to another organization’s metadata are made in a clearly defined timely fashion
+- As a network member I need to be confident that removals of other organization’s metadata is removed when necessary and in a clearly defined timely fashion
 
 
 ========
@@ -170,68 +175,41 @@ globally available and distributed data service
 
 ========
 
+## Non-Functional Requirements - GAIN RP & IDP Metadata
+
+- Availability
+- Performance
+- Scalability
+- RTO
+- RPO
+- Data retention times and traceability
+- Compliance
+- Cost
+- Security
+> Is there data that needs to be kept confidential?
+
+========
+
+## Functional Requirements - GAIN IDP Chooser
+
+- Select / Filter IDPs driven by RP on based upon:
+> - The required Level of Assurance
+> - Attributes’ availability
+> - IDP availability
+> - Geography
+> - Cookies in user agent to remember previous choice
+> - Support multiple favourites - that persists across multiple RP
 
 
-# Profile Definition
-The GAIN PoC uses the technical standard OpenID Connect 4 Identity Assurance [@!OpenID4IDA] for the interface between identity providers and relying parties. This standard supports transfer of  user claims along with metadata about identity assurance levels and trust frameworks. It can be used for integration of "traditional" identity providers but also for wallets and provides an interoperable, easy to integrate interface.
 
-All IIPs MUST at least support the following user claims:
+## User Experience guidelines 
+- Nascar problem
+- How to choose the IDP/IIP
+- Autocomplete with fuzzy/alternate name match
 
-* `given_name`
-* `family_name`
-* `birthdate`
 
-NOTE: IIPs MAY support further end-user claims, however there is no guarentee for a RPs that all IIPs will support more then the end-user claims listed above.  
+========
 
-End-user claims are requested by the RP using the `claims` as defined in Section 5.5. of [@OpenID] and the `verified_claims` element as defined in [@!OpenID4IDA]. The RP MUST at least request attestation of a `trust_framework` element along with the end-user claims. 
-
-This is a non-normative example request: 
-
-```json
-{
-   "id_token":{
-      "verified_claims":{
-         "verification":{
-            "trust_framework":null
-         },
-         "claims":{
-            "given_name":null,
-            "family_name":null,
-            "birthdate":null
-         }
-      }
-   }
-}
-```
-Figure: Example of the `claims` parameter in an OpenID Connect Request
-
-The IIP MUST provid the end-user claims within a `verified_claims` container along with at least a `trust_framework` element as defined in [@!OpenID4IDA]. The trust framework of the particular IIP is conveyed in the `trust_framework` element value. The actual end user claims are provided in the `claims` container. 
-
-This is an example of an ID token issued by an IIP. 
-
-```json
-{
-   "iss": "https://issuer.example.com",
-   "sub": "248289761001",
-   "verified_claims": {
-       "verification": {
-           "trust_framework": "example_trust_framework"
-       },
-       "claims": {
-           "given_name": "Max",
-           "family_name": "Meier",
-           "birthdate": "1956-01-28"
-       }
-   }
-}
-```
-Figure: Example ID Token 
-
-NOTE: Every IIP determines the trust framwork it asserts in the verified claims object. RPs use the trust framework to determine how the end user claims were obtained and maintained and whether that is compatible with their requirements. 
-
-OpenID Connect 4 Identity Assurance is used in conjunction with the authorization code grant type as defined in Section 3.1. of [@!OpenID]. 
-
-This profile utilizes certificates for RP authentication and access token replay prevention. RPs authenticate towards IDPs using self-signed X.509 certificates and TLS Client Authentication as defined in [@!RFC8705]. The access tokens issued in this flow MUST be bound to the RP's certificate used to authenticate the client at the respective IIP’s token endpoint (sender constraint access tokens). The IIP must enforce this binding on the userinfo endpoint. 
 
 {backmatter}
 
@@ -318,8 +296,7 @@ This profile utilizes certificates for RP authentication and access token replay
 
 # Acknowledgements {#Acknowledgements}
 
-This specification is based on the work conducted in the GAIN "Alpha PoC" before the OpenID Foundation's GAIN PoC community group was established. The following people contributed to the the initial draft of this profile: Anil Mahalaha, Daniele Citterio, Dima Postnikov, Erik Lupander, Carl Hoessner, Joseph Heenan, Andrea Roeck, Fransceso Vetrano, Maciej Machaluk, Mike Varley. 
-
+This specification is based on the work conducted in the GAIN "Alpha PoC" before the OpenID Foundation's GAIN PoC community group was established. The following people contributed to the the initial draft of this profile: Torsten Lodderstedt, Dima Postnikov, Mark Haine, Carl Hössner, 
 We would also like to thank ... for their valuable feedback and contributions that helped to evolve this specification.
 
 # Notices
@@ -332,7 +309,7 @@ The technology described in this specification was made available from contribut
 
 # Document History
 
-   -00 (Initial draft of the specification document)
+   -00 (Initial draft of the requirements document)
 
    *  created new document
 
