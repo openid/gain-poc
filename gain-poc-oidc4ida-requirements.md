@@ -108,9 +108,14 @@ Allow IDPs & RPs to find out information about each other
 __Alternative grouping__
 
 Network trust establishment
-- establish close circle of participants
-- establish a way for participants to understand that a participants is “trusted” and a part of the network
-- participant suspension or revocation 
+- Establish closed circle of "trusted" participants.
+- Establish a way for all participants to understand that another participant is “trusted” and a part of the network.
+- participant on-boarding.
+- participant off-boarding.
+- participant suspension or revocation (by network operator).
+- participant suspension or revocation (on participant's request).
+- allow for participation of different type of entities (identity information provider, relying party, service provider and etc.).
+
 
 Participant discovery and lifecycle management
 - Participant directory (list)
