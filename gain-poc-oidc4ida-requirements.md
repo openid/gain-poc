@@ -110,24 +110,28 @@ __Alternative grouping__
 Network trust establishment
 - Establish closed circle of "trusted" participants.
 - Establish a way for all participants to understand that another participant is “trusted” and a part of the network.
-- participant on-boarding.
-- participant off-boarding.
-- participant suspension or revocation (by network operator).
-- participant suspension or revocation (on participant's request).
-- allow for participation of different type of entities (identity information provider, relying party, service provider and etc.).
+- Participant on-boarding.
+- Participant information.
+- Participant off-boarding.
+- Participant suspension or revocation (by network operator or on participant's request).
+- Allow for participation of different type of entities (identity information provider, relying party, service provider and etc.).
 
 
 Participant discovery and lifecycle management
-- Participant directory (list)
-- Participant metadata lookup from from a directory
-- Participant metadata discovery from a participant
-- Pricing discovery
-- Authentication lifecycle management (e.g. key rotation)
+- Participant directory (list with filters by type, by country, by feature / capability).
+- Participant metadata lookup from from a directory.
+- Participant metadata discovery from a participant.
+- Pricing discovery.
+- Authentication lifecycle management (e.g. key rotation).
 
 Transaction
-- authentication of participants
-- optional IDP chooser component
-- billing
+- Authentication of participants (to the register and to each other).
+- IDP chooser component (optional).
+- Transaction information capture for billing purposes.
+
+Post-transaction
+- Billing.
+- Investigation and tracing.
 
 __Notes__
 - Question of whether access to the RP and/or IDP metadata should have access controlled in some way
