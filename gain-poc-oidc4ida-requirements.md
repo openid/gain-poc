@@ -60,7 +60,6 @@ The assumption is that the “IDP chooser” will be an application that consume
 A chooser application consumes data to help RPs and their end-users to select IDP/IIP there are expected to be many instances of this.
 Might integrate with shared “preferences store” for end user preferences sharing (to improve UX) and only if privacy and security concerns can be mitigated sufficiently.
 
-
 ** INSERT OR LINK Architecture Hypothesis diagram here **
 
 ## GAIN Trust On-boarding 
@@ -73,87 +72,45 @@ It is anticipated that many Governance bodies or their agents or other intermedi
 
 ** INSERT OR LINK Runtime diagram here **
 
-
-
-
-
 ## Functional Requirements
-__GAIN RP & IDP Metadata__
 
-* Find available IDPs 
-> * During user dialog
-> * Constant survey of the available IDPs in the network
-* Find available RPs
-> * Sync data to IDPs (even with filter)
-* As a RP, I want to find out whether a certain IDP supports my use case: * Find out capabilities of other participants (including supported interfaces/protocols)
-* Find out attributes and entitlements of participants (in a trustworthy manner), e.g. name, domain/address, endpoints, supported trust framework(s), ToS, privacy notice, permission to use certain services 
-* Be able to authenticate other participants
-authentication credential lifecycle management (e.g. key rotation) shall be supported 
-* Be able to detect suspension and removal of participants
-* Anyone should be able to build an IDP chooser on top of the metadata
-* Functionality to upload attributes and entitlements
+__Network trust establishment__
+* Establish closed circle of "trusted" participants.
+* Establish a way for all participants to understand that another participant is “trusted” and a part of the network.
+* Participant on-boarding.
+* Participant information.
+* Participant off-boarding.
+* Participant suspension or revocation (by network operator or on participant's request).
+* Allow for participation of different type of entities (identity information provider, relying party, service provider and etc.).
+* Authentication lifecycle management (e.g. key rotation)
 
-Security posture attributes?
-* compromised key
-* access revoked
+__Participant discovery__
+* Participant directory (list with filters by type, by country, by feature / capability). As a RP, I want to find out whether a certain IDP supports my use case: * Find out capabilities of other participants (including supported interfaces/protocols).
+* Participant metadata lookup from from a directory.
+* Participant metadata discovery from a participant.
+* Pricing discovery (potentially with differing pricing per attribute, bundle of attributes, market, or other dimensions). Suggestion that commercial arrangement metadata should be kept confidential.
 
-Price metadata attributes (potentially with differing pricing per attribute, bundle of attributes, market, or other dimensions)
+__Transaction__
+* Authentication of participants (to the register and to each other).
+* IDP chooser component (optional).
+* Transaction information capture for billing purposes.
 
-Allow IDPs & RPs to find out information about each other
-    Capabilities
+__Post-transaction__
+* Billing.
+* Investigation and tracing.
 
-
-
-
-__Alternative grouping__
-
-Network trust establishment
-- Establish closed circle of "trusted" participants.
-- Establish a way for all participants to understand that another participant is “trusted” and a part of the network.
-- Participant on-boarding.
-- Participant information.
-- Participant off-boarding.
-- Participant suspension or revocation (by network operator or on participant's request).
-- Allow for participation of different type of entities (identity information provider, relying party, service provider and etc.).
-
-
-Participant discovery and lifecycle management
-- Participant directory (list with filters by type, by country, by feature / capability).
-- Participant metadata lookup from from a directory.
-- Participant metadata discovery from a participant.
-- Pricing discovery.
-- Authentication lifecycle management (e.g. key rotation).
-
-Transaction
-- Authentication of participants (to the register and to each other).
-- IDP chooser component (optional).
-- Transaction information capture for billing purposes.
-
-Post-transaction
-- Billing.
-- Investigation and tracing.
-
-__Notes__
-- Question of whether access to the RP and/or IDP metadata should have access controlled in some way
-- Suggestion that commercial arrangement metadata should be kept confidential
-
-__Participant information__
-- General (participation in the network disclosed) - public? Business relationships?
-- Connectivity details - public?
-- AuthZ server metadata etc
-- Commercial info (pricing and etc) - confidential discovery?
-
-- Availability monitoring could be part of this or separate
+__Operations and Support __
+* Availability monitoring could be part of this or separate
+* Participant support
+* End-user support
 
 __Key Journeys__
-- As a newly authorized IDP/IIP I need to have my metadata added to the metadata directory
-- As a newly authorized RP I need to have my metadata added to the metadata directory
-- As a network member I need to be confident that changes to another organization’s metadata are made in a clearly defined timely fashion
-- As a network member I need to be confident that removals of other organization’s metadata is removed when necessary and in a clearly defined timely fashion
-
+* As a newly authorized IDP/IIP I need to have my metadata added to the metadata directory
+* As a newly authorized RP I need to have my metadata added to the metadata directory
+* As a network member I need to be confident that changes to another organization’s metadata are made in a clearly defined timely fashion
+* As a network member I need to be confident that removals of other organization’s metadata is removed when necessary and in a clearly defined timely fashion
 
 ========
-
 
 # Data Model
 
@@ -186,16 +143,16 @@ globally available and distributed data service
 
 ## Non-Functional Requirements - GAIN RP & IDP Metadata
 
-- Availability
-- Performance
-- Scalability
-- RTO
-- RPO
-- Data retention times and traceability
-- Compliance
-- Cost
-- Security
-> Is there data that needs to be kept confidential?
+* Availability
+* Performance
+* Scalability
+* RTO
+* RPO
+* Data retention times and traceability
+* Compliance
+* Cost
+* Security
+Question: Is there data that needs to be kept confidential?
 
 ========
 
@@ -209,13 +166,10 @@ globally available and distributed data service
 > - Cookies in user agent to remember previous choice
 > - Support multiple favourites - that persists across multiple RP
 
-
-
 ## User Experience guidelines 
 - Nascar problem
 - How to choose the IDP/IIP
 - Autocomplete with fuzzy/alternate name match
-
 
 ========
 
