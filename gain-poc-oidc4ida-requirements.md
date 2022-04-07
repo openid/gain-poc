@@ -75,6 +75,7 @@ It is anticipated that many Governance bodies or their agents or other intermedi
 ## Functional Requirements
 
 __Network trust establishment__
+
 * Establish closed circle of "trusted" participants.
 * Establish a way for all participants to understand that another participant is “trusted” and a part of the network.
 * Participant on-boarding.
@@ -85,26 +86,31 @@ __Network trust establishment__
 * Authentication lifecycle management (e.g. key rotation)
 
 __Participant discovery__
+
 * Participant directory (list with filters by type, by country, by feature / capability). As a RP, I want to find out whether a certain IDP supports my use case: * Find out capabilities of other participants (including supported interfaces/protocols).
 * Participant metadata lookup from from a directory.
 * Participant metadata discovery from a participant.
 * Pricing discovery (potentially with differing pricing per attribute, bundle of attributes, market, or other dimensions). Suggestion that commercial arrangement metadata should be kept confidential.
 
 __Transaction__
+
 * Authentication of participants (to the register and to each other).
 * IDP chooser component (optional).
 * Transaction information capture for billing purposes.
 
 __Post-transaction__
+
 * Billing.
 * Investigation and tracing.
 
-__Operations and Support __
+__Operations and Support__
+
 * Availability monitoring could be part of this or separate
 * Participant support
 * End-user support
 
 __Key Journeys__
+
 * As a newly authorized IDP/IIP I need to have my metadata added to the metadata directory
 * As a newly authorized RP I need to have my metadata added to the metadata directory
 * As a network member I need to be confident that changes to another organization’s metadata are made in a clearly defined timely fashion
