@@ -30,9 +30,9 @@ fullname="Dima Postnikov"
 
 %%%
 
-.# Abstract
+# Abstract
 
-This document describes a set of draft requirements for the GAIN Proof of Concept.
+This document describes a set of requirements for the GAIN Proof of Concept.
 
 {mainmatter}
 
@@ -74,20 +74,20 @@ It is anticipated that many Governance bodies or their agents or other intermedi
 
 ## Functional Requirements
 
-### Network trust establishment
+### Technical trust establishment for the network
 
 * Establish closed circle of "trusted" participants.
 * Establish a way for all participants to understand that another participant is “trusted” and a part of the network.
 
 #### Participant on-boarding
 ##### Relying party on-boarding
-One of the key principles of GAIN is to simplify Relying Party on-boarding. 
+One of the key principles of GAIN is to simplify Relying Party on-boarding. Only technical on-boarding is covered by this document.
 
 Options to be considered: 
 
-* "Register once and become a client for all IDPs" or dynamic client registration.
-* OpenID Connect Dynamic Client Registration 1.0, RFC 7591 and RFC 7592. 
-* Potentiallyother options to manage RPs in a manageable structured way.
+* Register once and become a client for all IDPs. This means single credential and single registration for Relying Parties.
+* Dynamic client registration (OpenID Connect Dynamic Client Registration 1.0, RFC 7591 and RFC 7592). 
+* Potentially, other options to manage RPs in a manageable structured way.
 
 ##### IDP, SP, CP on-boarding
 TBD
