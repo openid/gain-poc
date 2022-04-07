@@ -87,8 +87,8 @@ __Network trust establishment__
 
 __Participant discovery__
 
-* Participant directory (list with filters by type, by country, by feature / capability). As a RP, I want to find out whether a certain IDP supports my use case: * Find out capabilities of other participants (including supported interfaces/protocols).
-* Participant metadata lookup from from a directory.
+* Participant directory (list with filters by type, by country, by feature / capability). As a RP, I want to find out whether a certain IDP supports my use case: * Find out capabilities of other participants (including supported interfaces/protocols). This should globally available and distributed data service.
+* Participant metadata lookup from from a directory. This should globally available and distributed data service.
 * Participant metadata discovery from a participant.
 * Pricing discovery (potentially with differing pricing per attribute, bundle of attributes, market, or other dimensions). Suggestion that commercial arrangement metadata should be kept confidential.
 
@@ -105,18 +105,16 @@ __Post-transaction__
 
 __Operations and Support__
 
-* Availability monitoring could be part of this or separate
-* Participant support
-* End-user support
+* Availability monitoring could be part of this or separate.
+* Participant support.
+* End-user support.
 
 __Key Journeys__
 
-* As a newly authorized IDP/IIP I need to have my metadata added to the metadata directory
-* As a newly authorized RP I need to have my metadata added to the metadata directory
-* As a network member I need to be confident that changes to another organization’s metadata are made in a clearly defined timely fashion
-* As a network member I need to be confident that removals of other organization’s metadata is removed when necessary and in a clearly defined timely fashion
-
-========
+* As a newly authorized IDP/IIP I need to have my metadata added to the metadata directory.
+* As a newly authorized RP I need to have my metadata added to the metadata directory.
+* As a network member I need to be confident that changes to another organization’s metadata are made in a clearly defined timely fashion.
+* As a network member I need to be confident that removals of other organization’s metadata is removed when necessary and in a clearly defined timely fashion.
 
 # Data Model
 
@@ -131,7 +129,7 @@ __Key Journeys__
 * Status - pending, active, past
 
 ## Public Data
-globally available and distributed data service
+
 * Name of organization
 * Org identifier
 * credential/Key material
@@ -139,13 +137,11 @@ globally available and distributed data service
 * Regulatory status/Role
 
 ## Restricted Data
-globally available and distributed data service
+
 * Commercial terms
 * Credential verification (public key?)
 * App identification
 
-
-========
 
 ## Non-Functional Requirements - GAIN RP & IDP Metadata
 
@@ -158,27 +154,25 @@ globally available and distributed data service
 * Compliance
 * Cost
 * Security
-Question: Is there data that needs to be kept confidential?
 
-========
+Question: Is there data that needs to be kept confidential?
 
 ## Functional Requirements - GAIN IDP Chooser
 
-- Select / Filter IDPs driven by RP on based upon:
-> - The required Level of Assurance
-> - Attributes’ availability
-> - IDP availability
-> - Geography
-> - Cookies in user agent to remember previous choice
-> - Support multiple favourites - that persists across multiple RP
+Select / Filter IDPs driven by RP on based upon:
+
+* The required Level of Assurance
+* Attributes’ availability
+* IDP availability
+* Geography
+* Cookies in user agent to remember previous choice
+* Support multiple favourites - that persists across multiple RP
 
 ## User Experience guidelines 
-- Nascar problem
-- How to choose the IDP/IIP
-- Autocomplete with fuzzy/alternate name match
 
-========
-
+* Nascar problem
+* How to choose the IDP/IIP
+* Autocomplete with fuzzy/alternate name match
 
 {backmatter}
 
