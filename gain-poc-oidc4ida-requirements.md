@@ -74,11 +74,24 @@ It is anticipated that many Governance bodies or their agents or other intermedi
 
 ## Functional Requirements
 
-__Network trust establishment__
+### Network trust establishment
 
 * Establish closed circle of "trusted" participants.
 * Establish a way for all participants to understand that another participant is “trusted” and a part of the network.
-* Participant on-boarding.
+
+#### Participant on-boarding
+##### Relying party on-boarding
+One of the key principles of GAIN is to simplify Relying Party on-boarding. 
+
+Options to be considered: 
+
+* "Register once and become a client for all IDPs" or dynamic client registration.
+* OpenID Connect Dynamic Client Registration 1.0, RFC 7591 and RFC 7592. 
+* Potentiallyother options to manage RPs in a manageable structured way.
+
+##### IDP, SP, CP on-boarding
+TBD
+
 * Participant information.
 * Participant off-boarding.
 * Participant suspension or revocation (by network operator or on participant's request).
