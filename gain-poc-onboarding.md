@@ -142,3 +142,62 @@ Net. Once accessed, you need a Verified Identity credential;
     ](https://back2work.dizme.io/self_login)[*https://back2work.dizme.io/self\_login*](https://back2work.dizme.io/self_login)
     and scan the QR code to connect to DepoPortal IdP and create a self
     Verified Identity to be used in the Interop Testing environment.
+
+## IDP: Authlete
+
+### Description:
+
+[Authlete](https://www.authlete.com/) is a set of Web APIs with which developers can implement their own authorization servers / OpenID providers that conform to OAuth 2.0, OpenID Connect, Financial-grade API, and other related global standards.
+
+### Contact:
+
+| Purpose   | Email Address        |
+|:----------|:---------------------|
+| General   | info@authlete.com    |
+| Business  | bizdev@authlete.com  |
+| Sales     | sales@authlete.com   |
+| PR        | pr@authlete.com      |
+| Technical | support@authlete.com |
+
+or via the [contact form](https://www.authlete.com/contact/).
+
+### Access:
+
+#### Server Configuration
+
+| Configuration          | Value                                                            |
+|:-----------------------|:-----------------------------------------------------------------|
+| Issuer Identifier      | https://fapidev-as.authlete.net/                                 |
+| Discovery Endpoint     | https://fapidev-as.authlete.net/.well-known/openid-configuration |
+| Authorization Endpoint | https://fapidev-www.authlete.net/api/authorization               |
+| Token Endpoint         | https://fapidev-as.authlete.net/api/token                        |
+| UserInfo Endpoint      | https://fapidev-as.authlete.net/api/userinfo                     |
+| JWK Set Document       | https://fapidev-as.authlete.net/api/jwks                         |
+
+#### Client Configuration
+
+| Configuration  | Value              |
+|:---------------|:-------------------|
+| Client ID      | `5899463614448063` |
+| Client Type    | confidential       |
+| Authentication | `self_signed_tls_client_auth` ([RFC 8705](https://www.rfc-editor.org/rfc/rfc8705.html) [Section 2.2.1](https://www.rfc-editor.org/rfc/rfc8705.html#section-2.2.1)) |
+| Private Key    | [key.pem](https://github.com/yescom/gain-poc-examples/blob/main/credentials/authlete/key.pem)   |
+| Certificate    | [cert.pem](https://github.com/yescom/gain-poc-examples/blob/main/credentials/authlete/cert.pem) |
+| Redirect URIs  | https://fapidev-api.authlete.net/api/mock/redirection/11794872185 <br> http://localhost:3000/yes/oidccb |
+
+#### Example
+
+* [Authorization request with response_type=id_token](https://fapidev-www.authlete.net/api/authorization?client_id=5899463614448063&response_type=id_token&nonce=123456789&scope=openid&redirect_uri=https://fapidev-api.authlete.net/api/mock/redirection/11794872185&claims={"id_token":{"verified_claims":{"verification":{"trust_framework":null},"claims":{"given_name":null,"family_name":null,"birthdate":null,":age_18_or_over":null}}}},"transformed_claims":{"age_18_or_over":{"claim":"birthdate","fn":["years_ago",["gte",18]]}}})
+
+### Test users:
+
+| Configuration | Value  |
+|:--------------|:-------|
+| Login ID      | `inga` |
+| Password      | `inga` |
+| Datasets      | [document_800_63A.json](https://github.com/authlete/java-oauth-server/blob/master/src/main/resources/ekyc-ida/examples/response/document_800_63A.json) + [document_UKTDIF.json](https://github.com/authlete/java-oauth-server/blob/master/src/main/resources/ekyc-ida/examples/response/document_UKTDIF.json) |
+
+### Resources
+
+* [java-oauth-server](https://github.com/authlete/java-oauth-server/) - Source code of the authorization server
+* [OpenID Connect for Identity Assurance, explained by an implementer](https://darutk.medium.com/oidc4ida-93aedffa3058) - Technical article
