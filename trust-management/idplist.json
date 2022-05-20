@@ -1,0 +1,30 @@
+{
+    "idp":[
+        {
+            "issuer_name":"BankID",
+            "issuer":"https://server.example.com"
+  
+        },
+        {
+            "issuer_name":"Dizme",
+            "issuer":"https://server.example.com"
+  
+        },
+        {
+            "issuer_name":"IdentityFirst",
+            "issuer":"https://server.example.com"
+  
+        },
+        {
+            "issuer_name":"yes",
+            "issuer":"https://server.example.com"
+  
+        },
+        {
+            "issuer_name":"Authlete",
+            "issuer":"https://server.example.com"
+  
+        }
+]
+}
+ 

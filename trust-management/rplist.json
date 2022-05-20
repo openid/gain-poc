@@ -1,0 +1,62 @@
+{
+    "rp":[
+        {
+            "client_name":"Meeco",
+            "application_type":"web",
+            "grant_types":["authorization_code"],
+            "response_types":["code"],
+            "client_id":"<some client id>",
+            "redirect_uris":["https://rp.test/callback"],
+            "token_endpoint_auth_method":"self_signed_tls_client_auth",
+            "jwks":{
+            "keys":[
+                {
+                    "x5c":[
+                        "MIICujCCAaI…"
+                    ]
+                }
+            ]
+            },
+            "policy_uri":"https://legal.testrp.com"
+        },
+        {
+            "client_name":"Intesi",
+            "application_type":"web",
+            "grant_types":["authorization_code"],
+            "response_types":["code"],
+            "client_id":"<some client id>",
+            "redirect_uris":["https://rp.test/callback"],
+            "token_endpoint_auth_method":"self_signed_tls_client_auth",
+            "jwks":{
+            "keys":[
+                {
+                    "x5c":[
+                        "MIICujCCAaI…"
+                    ]
+                }
+            ]
+            },
+            "policy_uri":"https://legal.testrp.com"
+        },
+        {
+            "client_name":"DemoRP",
+            "application_type":"web",
+            "grant_types":["authorization_code"],
+            "response_types":["code"],
+            "client_id":"<some client id>",
+            "redirect_uris":["https://rp.test/callback"],
+            "token_endpoint_auth_method":"self_signed_tls_client_auth",
+            "jwks":{
+            "keys":[
+                {
+                    "x5c":[
+                        "MIICujCCAaI…"
+                    ]
+                }
+            ]
+            },
+            "policy_uri":"https://legal.testrp.com"
+        }
+]
+}
+ 
