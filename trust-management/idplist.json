@@ -1,30 +1,29 @@
-{
-    "idp":[
-        {
-            "issuer_name":"BankID",
-            "issuer":"https://gain.oidc.pki.nu"
-  
-        },
-        {
-            "issuer_name":"Dizme",
-            "issuer":"https://gain-oidc-cl.dizme.io"
-  
-        },
-        {
-            "issuer_name":"IdentityFirst",
-            "issuer":"https://keycloak-ekyc.identityfirst.tech:8443/auth/realms/demo"
-  
-        },
-        {
-            "issuer_name":"yes",
-            "issuer":"https://testidp.sandbox.yes.com/issuer/10000002"
-  
-        },
-        {
-            "issuer_name":"Authlete",
-            "issuer":"https://fapidev-as.authlete.net/"
-  
-        }
+[
+    {
+        "issuer_name":"BankID",
+        "issuer":"https://gain.oidc.pki.nu"
+
+    },
+    {
+        "issuer_name":"Dizme",
+        "issuer":"https://gain-oidc-cl.dizme.io"
+
+    },
+    {
+        "issuer_name":"IdentityFirst",
+        "issuer":"https://keycloak-ekyc.identityfirst.tech:8443/auth/realms/demo"
+
+    },
+    {
+        "issuer_name":"yes",
+        "issuer":"https://testidp.sandbox.yes.com/issuer/10000002"
+
+    },
+    {
+        "issuer_name":"Authlete",
+        "issuer":"https://fapidev-as.authlete.net/"
+
+    }
 ]
-}
+
  
