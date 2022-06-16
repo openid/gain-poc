@@ -1,5 +1,5 @@
 %%%
-title = "GAIN PoC OpenID Connect 4 Identity Assurance Draft Requirements"
+title = "GAIN PoC Requirements"
 abbrev = "gain-poc-requirements-1_0"
 ipr = "none"
 area = "Identity"
@@ -9,9 +9,9 @@ keyword = ["security", "openid", "gain", "assured identity"]
 [seriesInfo]
 name = "Internet-Draft"
 
-value = "gain-poc-requirements-1_0"
+value = "gain-poc-requirements-00"
 
-status = "working-document"
+status = "standard"
 
 [[author]]
 initials="M."
