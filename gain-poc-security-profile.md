@@ -78,8 +78,8 @@ In the following, a profile of the following technologies is defined:
 
 Authorization servers, in addition to [@!FAPI2] requirements: 
 
- 1. shall not only issue access or refresh tokens tokens
- 1. shall only authenticate GAIN clients using `private_key_jwt` as specified in section 9 of [@!OIDC]
+ 1. Access or refresh tokens are not used for GAIN PoC;
+ 1. shall only authenticate GAIN clients using `private_key_jwt` as specified in section 9 of [@!OIDC].
 
 #### Authorization Code Flow
 
@@ -87,11 +87,9 @@ Authorization servers, in addition to [@!FAPI2] requirements:
  1. shall require a JWS signed JWT request object passed by value with the request parameter or by reference with the request_uri parameter;
  1. shall only use the parameters included in the signed request object passed via the request or request_uri parameter;
 
-Key requirments from [@!FAPI2]:
-1. shall support the authorization code grant (`response_type=code` & `grant_type=authorization_code`)
-    described in [@!RFC6749]
-1. shall support client-authenticated pushed authorization requests
-    according to [@!RFC9126]
+Key requirements from [@!FAPI2]:
+1. shall support the authorization code grant (`response_type=code` & `grant_type=authorization_code`) described in [@!RFC6749];
+1. shall support client-authenticated pushed authorization requests according to [@!RFC9126].
 
 ### Requirements for Clients
 
@@ -99,9 +97,8 @@ Key requirments from [@!FAPI2]:
 
 Clients, in addition to [@!FAPI2] requirements: 
 
- 1. shall not support access or refresh tokens
- 1. shall only support client authentication using `private_key_jwt` as specified in section 9 of [@!OIDC]
- 1. shall send all parameters inside the authorization request's signed request object
+ 1. Access or refresh tokens are not used for GAIN PoC;
+ 1. shall only support client authentication using `private_key_jwt` as specified in section 9 of [@!OIDC];
 
 #### Authorization Code Flow
 
@@ -109,7 +106,7 @@ Clients, in addition to [@!FAPI2] requirements:
 
  1. shall send all parameters inside the authorization request's signed request object
 
-Key requirments from [@!FAPI2]:
+Key requirements from [@!FAPI2]:
  1. shall use the authorization code grant described in [@!RFC6749]
  1. shall use pushed authorization requests according to [@!RFC9126]
 
