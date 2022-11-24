@@ -9,7 +9,7 @@ keyword = ["security", "openid", "gain", "assured identity"]
 [seriesInfo]
 name = "Internet-Draft"
 
-value = "gain-poc-oidc4ida-profile-00"
+value = "gain-poc-oidc4ida-profile-01"
 
 status = "standard"
 
@@ -35,6 +35,8 @@ organization="yes.com"
 
 This document defines a profile of OpenID Connect for Identity Assurance [@!OpenID4IDA] for the purpose of the GAIN Proof of Concept.
 
+This profile is used in conjuction with [@!GAINSEC] that covers security requirements and [@!GAINFED] that covers trust establishment and management.
+
 {mainmatter}
 
 # Introduction {#Introduction}
@@ -42,10 +44,12 @@ This document defines a profile of OpenID Connect for Identity Assurance [@!Open
 The GAIN PoC aims at evaluating and demonstrating the technical feasibilty of the vision described in the GAIN whitepaper [@GAIN-WP]. This document defines the technical
 interface exposed by IIPs to RPs for the purpose of requesting and receiving assured identity data in the form of verified claims. This interface is a profile of 
 the OpenID Connect for Identity Assurance specification. It defines the subset of syntactical elements of `verified_claims` and end-user claims that every compliant 
-IIP MUST implement. It also defines the security profile, especially client authentication method, that MUST be utilized by all compliant implementations. 
+IIP MUST implement. 
 
 # Profile Definition
-The GAIN PoC uses the technical standard OpenID Connect 4 Identity Assurance [@!OpenID4IDA] for the interface between identity providers and relying parties. This standard supports transfer of  user claims along with metadata about identity assurance levels and trust frameworks. It can be used for integration of "traditional" identity providers but also for wallets and provides an interoperable, easy to integrate interface.
+The GAIN PoC uses the technical standard OpenID Connect 4 Identity Assurance [@!OpenID4IDA] for the interface between identity providers and relying parties. This standard supports transfer of user claims along with metadata about identity assurance levels and trust frameworks. It can be used for integration of "traditional" identity providers but also for wallets and provides an interoperable, easy to integrate interface.
+
+All IIPs MUST at least support claim delivery via ID token which is delivered via backchannel only (as per [@!GAINSEC]) and shall not be encrypted.
 
 All IIPs MUST at least support the following user claims:
 
@@ -101,11 +105,29 @@ Figure: Example ID Token
 
 NOTE: Every IIP determines the trust framwork it asserts in the verified claims object. RPs use the trust framework to determine how the end user claims were obtained and maintained and whether that is compatible with their requirements. 
 
-OpenID Connect 4 Identity Assurance is used in conjunction with the authorization code grant type as defined in Section 3.1. of [@!OpenID]. 
 
-This profile utilizes certificates for RP authentication and access token replay prevention. RPs authenticate towards IDPs using self-signed X.509 certificates and TLS Client Authentication as defined in [@!RFC8705]. The access tokens issued in this flow MUST be bound to the RP's certificate used to authenticate the client at the respective IIP’s token endpoint (sender constraint access tokens). The IIP must enforce this binding on the userinfo endpoint. 
 
 {backmatter}
+
+<reference anchor="GAINSEC" target="https://bitbucket.org/openid/gain-poc/src/main/gain-poc-security-profile.md">
+  <front>
+    <title>GAIN Security profile</title>
+    <author initials="D." surname="Postnikov" fullname="Dima Postnikov">
+      <organization>Independent</organization>
+    </author>
+   <date day="24" month="Nov" year="2022"/>
+  </front>
+</reference>
+
+<reference anchor="GAINFED" target="https://bitbucket.org/openid/gain-poc/src/main/gain-poc-federation-profile.md">
+  <front>
+    <title>GAIN Federation profile</title>
+    <author initials="D." surname="Postnikov" fullname="Dima Postnikov">
+      <organization>Independent</organization>
+    </author>
+   <date day="24" month="Nov" year="2022"/>
+  </front>
+</reference>
 
 <reference anchor="OpenID" target="http://openid.net/specs/openid-connect-core-1_0.html">
   <front>
