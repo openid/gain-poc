@@ -61,8 +61,8 @@ This document specifies the requirements for participants of a federation to sec
 Each network will have implement its own trust anchor (TA).
  
 The following entity types are supported for Leafs:
-* OP
-* RP
+ 1. OP
+ 2. RP
 
 Client_id
 Client_id is a resolvable URI pointing to entity configuration that has authority_hint pointing to the trust anchor where entity statement (signed by the trust anchorr) can be looked up via fetch endpoint.
@@ -70,6 +70,7 @@ Client_id is a resolvable URI pointing to entity configuration that has authorit
 ## Components
 ## Entity statement
 Entity statement must contain all required field as per [@!OIDCFED] specification.
+
 ## Trust chain
 TBC
 
@@ -125,7 +126,7 @@ TBC Resolve endpoint shall be supported
 Entity listing endpoint shall be supported. 
  
 The following filters / constraints are required to be supported:
-* Entity type
+ 1. Entity type
  
 ### Federation Historical Keys endpoint
 TBC
@@ -141,9 +142,9 @@ Only automatic registration shall be supported.
 
 TBC
 2 options for OP to choose:
-* Complete automatic registration with the real-time entity trust resolution.
+ 1. Complete automatic registration with the real-time entity trust resolution.
 or
-* OP can rely on background sync with the trust anchor via Listing Endpoint to resolve RP config before RP is trying to connect to RP
+ 2. OP can rely on background sync with the trust anchor via Listing Endpoint to resolve RP config before RP is trying to connect to RP
  
 ### Explicit Registration
 Explicit registration shall not be supported.
