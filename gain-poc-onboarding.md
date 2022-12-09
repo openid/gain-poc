@@ -215,30 +215,41 @@ Technical issues: *demarcog83@gmail.com*
 
 **Access:**
 
-Trust Anchor
+**Trust Anchor**
+
 [https://trust-anchor.oidc-federation.online/.well-known/openid-federation](https://trust-anchor.oidc-federation.online/.well-known/openid-federation)
+
 [https://trust-anchor.oidc-federation.online/.well-known/openid-federation?format=json](https://trust-anchor.oidc-federation.online/.well-known/openid-federation?format=json)
 
-Demo onboarding interface. It validates the entity configuration and the authority_hints before accepting any submission.
+**Trust Anchor demo onboarding interface**
+
+It validates the entity configuration and the authority_hints before accepting any submission.
+
 [https://trust-anchor.oidc-federation.online/onboarding/registration/](https://trust-anchor.oidc-federation.online/onboarding/registration/)
-and some tools ... look at the navbar.
 
-Relying Party for interop tests:
-https://trust-anchor.oidc-federation.online/oidc/rp/.well-known/openid-federation
-https://trust-anchor.oidc-federation.online/oidc/rp/.well-known/openid-federation?format=json
 
-Relying Party landing page:
-https://trust-anchor.oidc-federation.online/oidc/rp/landing
+**Relying Party**
 
-OpenID Provider for interop tests:
-https://trust-anchor.oidc-federation.online/oidc/op/.well-known/openid-federation
-https://trust-anchor.oidc-federation.online/oidc/op/.well-known/openid-federation?format=json
+[https://trust-anchor.oidc-federation.online/oidc/rp/.well-known/openid-federation](https://trust-anchor.oidc-federation.online/oidc/rp/.well-known/openid-federation)
+
+[https://trust-anchor.oidc-federation.online/oidc/rp/.well-known/openid-federation?format=json](https://trust-anchor.oidc-federation.online/oidc/rp/.well-known/openid-federation?format=json)
+
+**Relying Party landing page**
+
+[https://trust-anchor.oidc-federation.online/oidc/rp/landing](https://trust-anchor.oidc-federation.online/oidc/rp/landing)
+
+
+**OpenID Provider for interop tests**
+
+[https://trust-anchor.oidc-federation.online/oidc/op/.well-known/openid-federation](https://trust-anchor.oidc-federation.online/oidc/op/.well-known/openid-federation)
+
+[https://trust-anchor.oidc-federation.online/oidc/op/.well-known/openid-federation?format=json](https://trust-anchor.oidc-federation.online/oidc/op/.well-known/openid-federation?format=json)
 
 
 **Test users:**
 
-username: user 
-password: oidcuser
+username: **user**
+password: **oidcuser**
 
 **Note:**
 
