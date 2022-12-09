@@ -147,7 +147,7 @@ Net. Once accessed, you need a Verified Identity credential;
 
 ### Description:
 
-[Authlete](https://www.authlete.com/) is a set of Web APIs with which developers can implement their own authorization servers / OpenID providers that conform to OAuth 2.0, OpenID Connect, Financial-grade API, and other related global standards.
+[Authlete](https://www.authlete.com/) is a set of Web APIs with which developers can implement their own authorization servers / OpenID providers that conform to OAuth 2.0, OpenID Connect, FAPI, and other related global standards.
 
 ### Contact:
 
@@ -173,21 +173,40 @@ or via the [contact form](https://www.authlete.com/contact/).
 | Token Endpoint         | https://fapidev-as.authlete.net/api/token                        |
 | UserInfo Endpoint      | https://fapidev-as.authlete.net/api/userinfo                     |
 | JWK Set Document       | https://fapidev-as.authlete.net/api/jwks                         |
+| PAR Endpoint           | https://fapidev-as.authlete.net/api/par                          |
+| Entity Configuration   | https://fapidev-as.authlete.net/.well-known/openid-federation    |
 
 #### Client Configuration
 
-| Configuration  | Value              |
-|:---------------|:-------------------|
-| Client ID      | `5899463614448063` |
-| Client Type    | confidential       |
-| Authentication | `self_signed_tls_client_auth` ([RFC 8705](https://www.rfc-editor.org/rfc/rfc8705.html) [Section 2.2.1](https://www.rfc-editor.org/rfc/rfc8705.html#section-2.2.1)) |
-| Private Key    | [key.pem](https://github.com/yescom/gain-poc-examples/blob/main/credentials/authlete/key.pem)   |
-| Certificate    | [cert.pem](https://github.com/yescom/gain-poc-examples/blob/main/credentials/authlete/cert.pem) |
-| Redirect URIs  | https://fapidev-api.authlete.net/api/mock/redirection/11794872185 <br> http://localhost:3000/yes/oidccb |
+| Configuration                         | Value                                             |
+|:--------------------------------------|:--------------------------------------------------|
+| Client ID                             | `5899463614448063`                                |
+| Client Type                           | confidential                                      |
+| `token_endpoint_auth_method`          | `private_key_jwt`                                 |
+| `token_endpoint_auth_signing_alg`     | `RS256`                                           |
+| Private Key for Client Authentication | [auth.pri.jwk](credentials/authlete/auth.pri.jwk) |
+| Private Key for MTLS                  | [mtls.pri.pem](credentials/authlete/mtls.pri.pem) |
+| Self-Signed Certificate for MTLS      | [mtls.cer.pem](credentials/authlete/mtls.cer.pem) |
+| Redirect URIs                         | https://fapidev-api.authlete.net/api/mock/redirection/11794872185 <br> http://localhost:3000/yes/oidccb |
 
-#### Example
+#### Federation Relying Party
 
-* [Authorization request with response_type=id_token](https://fapidev-www.authlete.net/api/authorization?client_id=5899463614448063&response_type=id_token&nonce=123456789&scope=openid&redirect_uri=https://fapidev-api.authlete.net/api/mock/redirection/11794872185&claims={"id_token":{"verified_claims":{"verification":{"trust_framework":null},"claims":{"given_name":null,"family_name":null,"birthdate":null,":age_18_or_over":null}}}},"transformed_claims":{"age_18_or_over":{"claim":"birthdate","fn":["years_ago",["gte",18]]}}})
+| Configuration        | Value                                                                             |
+|:---------------------|:----------------------------------------------------------------------------------|
+| Entity ID            | https://relying-party.authlete.net/5899463614448063                               |
+| Entity Configuration | https://relying-party.authlete.net/5899463614448063/.well-known/openid-federation |
+
+The metadata embedded in the entity configuration are metadata of the client
+"5899463614448063" which is listed in the "Client Configuration" section above.
+
+#### Trust Anchor
+
+| Configuration        | Value                                                           |
+|:---------------------|:----------------------------------------------------------------|
+| Entity ID            | https://trust-anchor.authlete.net/                              |
+| Entity Configuration | https://trust-anchor.authlete.net/.well-known/openid-federation |
+| Fetch Endpoint       | https://trust-anchor.authlete.net/fetch/                        |
+| List Endpoint        | https://trust-anchor.authlete.net/list/                         |
 
 ### Test users:
 
@@ -196,6 +215,134 @@ or via the [contact form](https://www.authlete.com/contact/).
 | Login ID      | `inga` |
 | Password      | `inga` |
 | Datasets      | [document_800_63A.json](https://github.com/authlete/java-oauth-server/blob/master/src/main/resources/ekyc-ida/examples/response/document_800_63A.json) + [document_UKTDIF.json](https://github.com/authlete/java-oauth-server/blob/master/src/main/resources/ekyc-ida/examples/response/document_UKTDIF.json) |
+
+#### Example 1 (Implicit Flow; simplest example)
+
+* [Authorization request with response_type=id_token](https://fapidev-www.authlete.net/api/authorization?client_id=5899463614448063&response_type=id_token&nonce=123456789&scope=openid&redirect_uri=https://fapidev-api.authlete.net/api/mock/redirection/11794872185&claims={"id_token":{"verified_claims":{"verification":{"trust_framework":null},"claims":{"given_name":null,"family_name":null,"birthdate":null,":age_18_or_over":null,"::age_100_or_over":null}}},"transformed_claims":{"age_18_or_over":{"claim":"birthdate","fn":["years_ago",["gte",18]]}}})
+
+#### Example 2 (Authorization Code Flow with PAR and Automatic Registration)
+
+##### Set Parameters
+
+```
+ISSUER=https://fapidev-as.authlete.net/
+PAR_ENDPOINT=https://fapidev-as.authlete.net/api/par
+TOKEN_ENDPOINT=https://fapidev-as.authlete.net/api/token
+CLIENT_ID=https://relying-party.authlete.net/5899463614448063
+REDIRECT_URI=https://fapidev-api.authlete.net/api/mock/redirection/11794872185
+AUTH_PRI=credentials/authlete/auth.pri.jwk
+MTLS_PRI=credentials/authlete/mtls.pri.pem
+MTLS_CER=credentials/authlete/mtls.cer.pem
+```
+
+##### PAR Request
+
+Prepare a client assertion.
+
+```
+ASSERTION=`bin/generate-client-assertion.rb --aud=$ISSUER --key=$AUTH_PRI --sub=$CLIENT_ID`
+```
+
+Send a PAR request.
+
+```
+curl $PAR_ENDPOINT -d client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer -d client_assertion=$ASSERTION -d client_id=$CLIENT_ID -d response_type=code -d scope=openid -d redirect_uri=$REDIRECT_URI --data-urlencode claims='{"id_token":{"verified_claims":{"verification":{"trust_framework":null},"claims":{"given_name":null,"family_name":null,"birthdate":null,":age_18_or_over":null,"::age_100_or_over":null}}},"transformed_claims":{"age_18_or_over":{"claim":"birthdate","fn":["years_ago",["gte",18]]}}}'
+```
+
+The JSON below is an example of PAR response.
+
+```json
+{
+  "expires_in": 90,
+  "request_uri": "urn:ietf:params:oauth:request_uri:20auKsHjnMxQg1L23jvvbCDvwlH6MAQk5cTQDO0gPaE"
+}
+```
+
+The value of the `request_uri` parameter in the PAR response is used in the
+following authorization request.
+
+##### Authorization Request
+
+Make an authorization request. Don't forget to replace `$REQUEST_URI` with
+the actual request URI issued from the PAR endpoint.
+
+```
+https://fapidev-www.authlete.net/api/authorization?client_id=https://relying-party.authlete.net/5899463614448063&request_uri=$REQUEST_URI
+```
+
+Input `inga` and `inga` into the Login ID field and the Password field in the
+authorization page.
+
+If you want to make the login form again, please append `&prompt=login` at the
+end of the authorization request.
+
+##### Token Request
+
+Make a token request. Don't forget to replace `$AUTHORIZATION_CODE` with the
+actual authorization code issued from the authorization endpoint.
+
+```
+curl --key $MTLS_PRI --cert $MTLS_CER $TOKEN_ENDPOINT -d client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer -d client_assertion=$ASSERTION -d grant_type=authorization_code -d code=$AUTHORIZATION_CODE -d redirect_uri=$REDIRECT_URI
+```
+
+The JSON below is an example of token response.
+
+```json
+{
+  "access_token":"eyJhbGciOiJQUzI1NiIsInR5cCI6ImF0K2p3dCIsImtpZCI6ImF1dGhsZXRlLWZhcGlkZXYtYXBpLTIwMTgwNTI0In0.eyJzdWIiOiIxMDA0IiwiZ3JhbnRfdHlwZSI6ImF1dGhvcml6YXRpb25fY29kZSIsInNjb3BlIjoib3BlbmlkIiwiYXV0aF90aW1lIjoxNjcwNjA3MTM1LCJpc3MiOiJodHRwczovL2ZhcGlkZXYtYXMuYXV0aGxldGUubmV0LyIsImNuZiI6eyJ4NXQjUzI1NiI6ImhaT05oU01pbE12SkFDLXN5RFlYUk9hOVlIYk8yUXR5bWxSME1LT09HLVUifSwiZXhwIjoxNjcwNjA5NTEyLCJpYXQiOjE2NzA2MDg2MTIsImNsaWVudF9pZCI6Imh0dHBzOi8vcmVseWluZy1wYXJ0eS5hdXRobGV0ZS5uZXQvNTg5OTQ2MzYxNDQ0ODA2MyIsImp0aSI6IlNsM0VEUGpyTXllQkFyaU9NWlFmSjRBSXVkaldNd0lubVR5ck5wajRhN3cifQ.UQu-kO8yo--3dxiiaO2eEnBwNeBxL5LFepzxQWJp8G6k1L0NeVzgF1jMrWfKUSQishnKSSbnQ6ymDjQJ3E7MfJj4vdS8IdMf7wcCsMFTR0UXCpueKgOdXZmWAjU1IWM9rn5rz0jtlw-wNujLlT5sGearta3y8yyvQPgCe7exjdLstwF7Mo6XzXFx28FiZgrLiEouOYOP26QvRcptGeX6kQxiAIeWAxB4YFxlrZgJgmfuuL-mdx4uKp1jkxl0GQ5QZh7MUIvgAlm3od3CMPVDAeSdHQsnIoQPibTbzd069gMqqR9esV-j-x6_OXLv8e1hmlAJ-DjW9vj07BjrQUGvFg",
+  "refresh_token":"b172VT2h31P77-0HIiZ_2Nz6844qpZGozyqDFLigpV0",
+  "scope":"openid",
+  "id_token":"eyJraWQiOiJhdXRobGV0ZS1mYXBpZGV2LWFwaS0yMDE4MDUyNCIsImFsZyI6IlJTMjU2In0.eyJpc3MiOiJodHRwczovL2ZhcGlkZXYtYXMuYXV0aGxldGUubmV0LyIsInN1YiI6IjEwMDQiLCJhdWQiOlsiaHR0cHM6Ly9yZWx5aW5nLXBhcnR5LmF1dGhsZXRlLm5ldC81ODk5NDYzNjE0NDQ4MDYzIl0sImV4cCI6MTY3MDYwODkxMiwiaWF0IjoxNjcwNjA4NjEyLCJhdXRoX3RpbWUiOjE2NzA2MDcxMzUsInZlcmlmaWVkX2NsYWltcyI6eyJ2ZXJpZmljYXRpb24iOnsidHJ1c3RfZnJhbWV3b3JrIjoibmlzdF84MDBfNjNBIn0sImNsYWltcyI6eyJnaXZlbl9uYW1lIjoiSW5nYSIsImZhbWlseV9uYW1lIjoiU2lsdmVyc3RvbmUiLCJiaXJ0aGRhdGUiOiIxOTkxLTExLTA2IiwiOjphZ2VfMTAwX29yX292ZXIiOmZhbHNlLCI6YWdlXzE4X29yX292ZXIiOnRydWV9fX0.PSf0WD8j92e080Jue2LmDeHV7_027OAw9hbnmnJyd26YiA7DCOTiLhlzmKgN_7CPOySkU5I-AWaPeDblVLSrpO1CQpp_GyYHETffC-ew2fIFls59xTUgC81_dBs011VDA95nZc9E3VjrRVcnBrmMWNNaw2plfb6ooXDLj2tTpIoYl_CMbp4eI_1rCo0G0yyZXd3Vw6bTWYKdG33-nnJ7ALO6KtnkcKuIVthFDBFkhA320ujUzopHn7-ksN1onQwQa9bxyFW7XPHp5C24TNsIkBP-an0emPJ0JsSYrYBZFtrxjbuUxZz16SpmTEj3bPZepsSGdfCZCLdbAP_QB4cAwQ",
+  "token_type":"Bearer",
+  "expires_in":900
+}
+```
+
+The payload of the ID token in the example token response.
+
+```json
+{
+  "iss": "https://fapidev-as.authlete.net/",
+  "sub": "1004",
+  "aud": [
+    "https://relying-party.authlete.net/5899463614448063"
+  ],
+  "exp": 1670608912,
+  "iat": 1670608612,
+  "auth_time": 1670607135,
+  "verified_claims": {
+    "verification": {
+      "trust_framework": "nist_800_63A"
+    },
+    "claims": {
+      "given_name": "Inga",
+      "family_name": "Silverstone",
+      "birthdate": "1991-11-06",
+      "::age_100_or_over": false,
+      ":age_18_or_over": true
+    }
+  }
+}
+```
+
+The payload of the access token in the example token response.
+
+```json
+{
+  "sub": "1004",
+  "grant_type": "authorization_code",
+  "scope": "openid",
+  "auth_time": 1670607135,
+  "iss": "https://fapidev-as.authlete.net/",
+  "cnf": {
+    "x5t#S256": "hZONhSMilMvJAC-syDYXROa9YHbO2QtymlR0MKOOG-U"
+  },
+  "exp": 1670609512,
+  "iat": 1670608612,
+  "client_id": "https://relying-party.authlete.net/5899463614448063",
+  "jti": "Sl3EDPjrMyeBAriOMZQfJ4AIudjWMwInmTyrNpj4a7w"
+}
+```
 
 ### Resources
 
