@@ -201,3 +201,58 @@ or via the [contact form](https://www.authlete.com/contact/).
 
 * [java-oauth-server](https://github.com/authlete/java-oauth-server/) - Source code of the authorization server
 * [OpenID Connect for Identity Assurance, explained by an implementer](https://darutk.medium.com/oidc4ida-93aedffa3058) - Technical article
+
+
+## TA/IDP/OP: oidc-federation.online
+
+**Description:**
+
+oidc-federation.online is an indipendent and non-profit project whose purpose is to promote the adoption of OpenID Connect Federation.
+
+**Contact:**
+
+Technical issues: *demarcog83@gmail.com*
+
+**Access:**
+
+**Trust Anchor**
+
+[https://trust-anchor.oidc-federation.online/.well-known/openid-federation](https://trust-anchor.oidc-federation.online/.well-known/openid-federation)
+
+[https://trust-anchor.oidc-federation.online/.well-known/openid-federation?format=json](https://trust-anchor.oidc-federation.online/.well-known/openid-federation?format=json)
+
+**Trust Anchor demo onboarding interface**
+
+It validates the entity configuration and the authority_hints before accepting any submission.
+
+[https://trust-anchor.oidc-federation.online/onboarding/registration/](https://trust-anchor.oidc-federation.online/onboarding/registration/)
+
+
+**Relying Party**
+
+[https://trust-anchor.oidc-federation.online/oidc/rp/.well-known/openid-federation](https://trust-anchor.oidc-federation.online/oidc/rp/.well-known/openid-federation)
+
+[https://trust-anchor.oidc-federation.online/oidc/rp/.well-known/openid-federation?format=json](https://trust-anchor.oidc-federation.online/oidc/rp/.well-known/openid-federation?format=json)
+
+**Relying Party landing page**
+
+[https://trust-anchor.oidc-federation.online/oidc/rp/landing](https://trust-anchor.oidc-federation.online/oidc/rp/landing)
+
+
+**OpenID Provider for interop tests**
+
+[https://trust-anchor.oidc-federation.online/oidc/op/.well-known/openid-federation](https://trust-anchor.oidc-federation.online/oidc/op/.well-known/openid-federation)
+
+[https://trust-anchor.oidc-federation.online/oidc/op/.well-known/openid-federation?format=json](https://trust-anchor.oidc-federation.online/oidc/op/.well-known/openid-federation?format=json)
+
+
+**Test users:**
+
+username: **user**
+password: **oidcuser**
+
+**Note:**
+
+oidc-federation.online is based on [spid-cie-oidc-django](https://github.com/italia/spid-cie-oidc-django) and on the italian implementation profile of OpenID Connect Federation and OpenID Connect iGov.
+
+Gain-PoC participants who want to navigate/manage the administration interface (backend) can ask for credentials and a guided tour.
