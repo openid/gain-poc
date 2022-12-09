@@ -215,24 +215,22 @@ Technical issues: *demarcog83@gmail.com*
 
 **Access:**
 
-Here my trust anchor setup
+Trust Anchor
 [https://trust-anchor.oidc-federation.online/.well-known/openid-federation](https://trust-anchor.oidc-federation.online/.well-known/openid-federation)
-
-also in clear-text
 [https://trust-anchor.oidc-federation.online/.well-known/openid-federation?format=json](https://trust-anchor.oidc-federation.online/.well-known/openid-federation?format=json)
 
-Here an onboarding interface. It validates the entity configuration and the authority_hints before accepting any submission.
+Demo onboarding interface. It validates the entity configuration and the authority_hints before accepting any submission.
 [https://trust-anchor.oidc-federation.online/onboarding/registration/](https://trust-anchor.oidc-federation.online/onboarding/registration/)
 and some tools ... look at the navbar.
 
-here an RP
+Relying Party for interop tests:
 https://trust-anchor.oidc-federation.online/oidc/rp/.well-known/openid-federation
 https://trust-anchor.oidc-federation.online/oidc/rp/.well-known/openid-federation?format=json
 
-with its landing page
+Relying Party landing page:
 https://trust-anchor.oidc-federation.online/oidc/rp/landing
 
-and also an OP
+OpenID Provider for interop tests:
 https://trust-anchor.oidc-federation.online/oidc/op/.well-known/openid-federation
 https://trust-anchor.oidc-federation.online/oidc/op/.well-known/openid-federation?format=json
 
