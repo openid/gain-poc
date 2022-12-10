@@ -10,7 +10,7 @@
 # -----
 #
 #   generate-client-assertion.rb
-#     --aud={ENDPOINT_URL}
+#     --aud={ISSUER}
 #     --key={PRIVATE_KEY_IN_JWK_FORMAT}
 #     --sub={CLIENT_ID}
 #     [--duration={DURATION_IN_SECONDS}]
@@ -134,7 +134,7 @@ class Options < OptionParser
   def verify
     error_if_missing(@audience, '--aud=AUDIENCE')
     error_if_missing(@key,      '--key=FILE')
-    error_if_missing(@subject,  '--subject=SUBJECT')
+    error_if_missing(@subject,  '--sub=SUBJECT')
   end
 
   def self.process(args)
