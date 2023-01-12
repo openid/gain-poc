@@ -1,0 +1,18 @@
+[
+    {
+        "issuer_name": "oidc-federation.online",
+        "issuer": "https://trust-anchor.oidc-federation.online/"
+    },
+    {
+        "issuer_name":"yes",
+        "issuer":"https://api.integration.yes.com/federation/"
+
+    },
+    {
+        "issuer_name":"Authlete",
+        "issuer":"https://fapidev-as.authlete.net/"
+
+    }
+]
+
+ 
