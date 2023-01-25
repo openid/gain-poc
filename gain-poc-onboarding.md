@@ -259,15 +259,17 @@ The JSON below is an example of PAR response.
 ```
 
 The value of the `request_uri` parameter in the PAR response is used in the
-following authorization request.
+following authorization request. Note that the lifetime of the issued request
+URI is short, so you must send the authorization request promptly.
 
 ##### Authorization Request
 
-Make an authorization request. Don't forget to replace `$REQUEST_URI` with
-the actual request URI issued from the PAR endpoint.
+Make an authorization request. Don't forget to replace `${CLIENT_ID}` with
+the actual client ID (= the entity ID of the relying party) and replace
+`${REQUEST_URI}` with the actual request URI issued from the PAR endpoint.
 
 ```
-https://fapidev-www.authlete.net/api/authorization?client_id=https://relying-party.authlete.net/5899463614448063&request_uri=$REQUEST_URI
+https://fapidev-www.authlete.net/api/authorization?client_id=${CLIENT_ID}&request_uri=${REQUEST_URI}
 ```
 
 Input `inga` and `inga` into the Login ID field and the Password field in the
@@ -344,11 +346,26 @@ The payload of the access token in the example token response.
 }
 ```
 
+#### Example 3
+
+Another relying party configuration. The same procedure in the Example 2 should work.
+
+```
+ISSUER=https://fapidev-as.authlete.net/
+PAR_ENDPOINT=https://fapidev-as.authlete.net/api/par
+TOKEN_ENDPOINT=https://fapidev-as.authlete.net/api/token
+CLIENT_ID=https://relying-party.authlete.net/6298746299842758
+REDIRECT_URI=https://fapidev-api.authlete.net/api/mock/redirection/11794872185
+AUTH_PRI=credentials/oidc_spa_demo/auth.pri.jwk
+MTLS_PRI=credentials/oidc_spa_demo/mtls.pri.pem
+MTLS_CER=credentials/oidc_spa_demo/mtls.cer.pem
+```
+
 ### Resources
 
 * [java-oauth-server](https://github.com/authlete/java-oauth-server/) - Source code of the authorization server
 * [OpenID Connect for Identity Assurance, explained by an implementer](https://darutk.medium.com/oidc4ida-93aedffa3058) - Technical article
-
+* [OpenID Connect Federation 1.0](https://www.authlete.com/developers/oidcfed/) - Technical article
 
 ## TA/IDP/OP: oidc-federation.online
 
