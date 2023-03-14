@@ -1,0 +1,29 @@
+{
+  "alg": "ES256",
+  "typ": "vc+sd-jwt",
+  "cty": "credential-claims-set+json",
+  "kid" : "4"
+}
+.
+{
+  "iss": "https://example.com/issuer",
+  "iat": 1516239022,
+  "exp": 1516247022,
+  "type": "VerifiedIdentity",
+  "credentialSubject": {
+    "_sd": [
+      "8kt7WtYO40jxrnj-PNzJ7nC1M6JkTF8DxBu0dTgSb9Q",
+      "Fx4oLtbEfxh9eDtSuDSxygP2TGj4OHKSHZIqkaViucM",
+      "alAB0HSmP3z2YtsXsIyBB6tUzjekrPfktP4OtW_5q9Y"
+    ]
+  },
+  "_sd_alg": "sha-256",
+  "cnf": {
+    "jwk": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "TCAER19Zvu3OHF4j4W4vfSVoHIP1ILilDls7vCeGemc",
+      "y": "ZxjiWWbZMQGHVWKVQ4hbSIirsVfuecCE6t4jT9F2HZQ"
+    }
+  }
+}

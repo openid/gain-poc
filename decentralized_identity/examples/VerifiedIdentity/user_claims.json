@@ -1,0 +1,11 @@
+{
+  "iss": "https://issuer.example.com",
+  "iat": 1541493724,
+  "exp": 1541494724,
+  "type": "VerifiedIdentity",
+  "credentialSubject": {
+    "given_name": "Max",
+    "family_name": "Meier",
+    "birthdate": "1956-01-28"
+  }
+}

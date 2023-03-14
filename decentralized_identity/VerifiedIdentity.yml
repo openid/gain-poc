@@ -1,0 +1,25 @@
+user_claims:
+ {
+  "iss": "https://issuer.example.com",
+  "iat": 1541493724,
+  "exp": 1541494724,
+  "type": "VerifiedIdentity",
+  "credentialSubject": {
+    "given_name": "Max",
+    "family_name": "Meier",
+    "birthdate": "1956-01-28",
+  },
+ }
+
+non_sd_claims:
+  {
+    "iss": true,
+    "iat": true,
+    "exp": true,
+    "type": true,
+    "credentialSubject": {},
+  }
+
+holder_disclosed_claims: { "credentialSubject": { "birthdate": true } }
+
+holder_binding: true
