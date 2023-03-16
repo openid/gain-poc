@@ -1,15 +1,47 @@
 user_claims:
- {
-  "iss": "https://issuer.example.com",
-  "iat": 1541493724,
-  "exp": 1541494724,
-  "type": "VerifiedIdentity",
-  "credentialSubject": {
-    "given_name": "Max",
-    "family_name": "Meier",
-    "birthdate": "1956-01-28",
-  },
- }
+  {
+    "iss": "https://issuer.example.com",
+    "iat": 1541493724,
+    "exp": 1541494724,
+    "type": "VerifiedIdentity",
+    "credentialSubject":
+      {
+        "given_name": "Max",
+        "family_name": "Meier",
+        "birthdate": "1956-01-28",
+      },
+    "evidence":
+      [
+        {
+          "type":
+            [
+              "https://openid.bitbucket.io/ekyc/openid-connect-4-identity-assurance.html#name-verification-element",
+            ],
+          "verification":
+            {
+              "trust_framework": "eidas",
+              "assurance_level": "substantial",
+              "verification_process": "513645-e44b-4951-942c-7091cf7d891d",
+              "evidence":
+                [
+                  {
+                    "type": "document",
+                    "method": "pipp",
+                    "time": "2012-04-22T11:30Z",
+                    "document_details":
+                      {
+                        "type": "idcard",
+                        "issuer": { "name": "Stadt Augsburg", "country": "DE" },
+                        "document_number": "53554554",
+                        "date_of_issuance": "2010-03-23",
+                        "date_of_expiry": "2020-03-22",
+                      },
+                  },
+                ],
+            },
+        },
+      ],
+  }
 
 non_sd_claims:
   {

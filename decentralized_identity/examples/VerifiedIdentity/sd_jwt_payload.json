@@ -1,13 +1,16 @@
 {
+  "_sd": [
+    "bL0s-iZxw-PwxurOZMcT_2ob54i8gGDaeCmevPDrdME"
+  ],
   "iss": "https://example.com/issuer",
   "iat": 1516239022,
   "exp": 1516247022,
   "type": "VerifiedIdentity",
   "credentialSubject": {
     "_sd": [
-      "8kt7WtYO40jxrnj-PNzJ7nC1M6JkTF8DxBu0dTgSb9Q",
-      "Fx4oLtbEfxh9eDtSuDSxygP2TGj4OHKSHZIqkaViucM",
-      "alAB0HSmP3z2YtsXsIyBB6tUzjekrPfktP4OtW_5q9Y"
+      "FM1E4iQfucUyPh5gg69QUzqHKoR_W6S5g-OdDSW_j9c",
+      "KAzxDRRFw9PqrXfctphx1n7NKLRl_3c1fvVBpp9Xnmw",
+      "xr_gVc7kNddK3drOhjgy2ZTlxg-yJLqg0Otwd_6YcGc"
     ]
   },
   "_sd_alg": "sha-256",
