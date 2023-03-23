@@ -1,6 +1,6 @@
 {
   "_sd": [
-    "bL0s-iZxw-PwxurOZMcT_2ob54i8gGDaeCmevPDrdME"
+    "knwFIkS1n4GKFYY0gwf4IK2u0cXcO_CqJTOr1YXWLxQ"
   ],
   "iss": "https://example.com/issuer",
   "iat": 1516239022,
@@ -8,9 +8,9 @@
   "type": "VerifiedIdentity",
   "credentialSubject": {
     "_sd": [
-      "FM1E4iQfucUyPh5gg69QUzqHKoR_W6S5g-OdDSW_j9c",
-      "KAzxDRRFw9PqrXfctphx1n7NKLRl_3c1fvVBpp9Xnmw",
-      "xr_gVc7kNddK3drOhjgy2ZTlxg-yJLqg0Otwd_6YcGc"
+      "HhiOuTIhtAIfSOdurq0UgV0-D9PVPKvdT7-bx2fI4nQ",
+      "VT9VkKjMtYADoUHJ6nlDpZaBznPy0b-qmbzGta-_MYg",
+      "ZLy-zLonD7Dgi3Xro8ZdOsgpdTo4fLOBexLWGo4Jhls"
     ]
   },
   "_sd_alg": "sha-256",
