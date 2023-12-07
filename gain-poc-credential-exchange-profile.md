@@ -86,7 +86,7 @@ The following JWT Claims MUST be supported
 | `iat` | REQUIRED |
 | `exp` | OPTIONAL |
 | `cnf` | REQUIRED |
-| `type` | REQUIRED |
+| `vct` | REQUIRED |
 
 - The claims above MUST NOT be made selectively disclosable by the Issuer, and are always present in the SD-JWT VC presented by the Holder.
 - The `exp` claim expresses the validity of an SD-JWT VC and will be present in the SD-JWT VC issued by the Issuer.
@@ -123,9 +123,9 @@ Below is a non-normative example of `jwt-issuer` metadata including `jwks`.
 }
 ```
 
-### Holder Binding
+### Key Binding
 
-For Cryptographic Holder Binding, the `cnf` claim MUST be used. The claim MUST include a JSON Web Key in the `jwk` sub claim.
+For Cryptographic Key Binding, the `cnf` claim MUST be used. The claim MUST include a JSON Web Key in the `jwk` sub claim.
 
 The following `jwk` claims MUST be supported
 
@@ -154,27 +154,31 @@ Below is a non-normative example of the `cnf` claim.
 
 This section describes how the SD-JWT VC is used in conjunction with OID4VCI.
 
- The [OpenID4VC High Assurance Interoperability Profile with SD-JWT VC](https://vcstuff.github.io/oid4vc-haip-sd-jwt-vc/draft-oid4vc-haip-sd-jwt-vc.html) MUST be adopted. The following sections provide clarification or describe exceptions to the aforementioned profile.
+ The [OpenID4VC High Assurance Interoperability Profile with SD-JWT VC](https://openid.github.io/oid4vc-haip-sd-jwt-vc/draft-oid4vc-haip-sd-jwt-vc.html) MUST be adopted. The following sections provide clarification or describe exceptions to the aforementioned profile.
 
 ### Credential Example
 
-The SD-JWT VC MUST be composed of the following claims..
+The SD-JWT VC MUST be composed of the following claims.
 
 | Claim | Type | Requirement |
 | - | - | - |
 | `vct` | String | REQUIRED |
 | `given_name` | String | REQUIRED |
 | `family_name` | String | REQUIRED |
-| `is_over_18` | Boolean | REQUIRED |
+| `birthdate` | Date | REQUIRED |
+
+The `birthday` claim is represented in the ISO 8601:2004 `YYYY-MM-DD` format.
+
+Note that this set of claims is intentionally kept small and simple to promote interoperability. Issuers MAY support additional claims, but Wallets and Relying Parties are not required to support these additional claims.
 
 The following is a non-normative example of an unsecured payload of an SD-JWT VC.
 
 ```json
 {
-  "vct": "https://issuer.example.org/identity_credential",
+  "vct": "https://credentials.openid.net/gain-poc-simple-identity-credential",
   "given_name": "Ken",
   "family_name": "Tanaka",
-  "is_over_20": true
+  "birthdate": "1961-12-01"
 }
 ```
 
@@ -183,11 +187,13 @@ The following is a non-normative example of the SD-JWT VC containing only the cl
 ```json
 {
   "_sd": [
-    "2S_E-CYrRbnJCgbt5PrrYOat5YsDkte3e_gbr0_LJro",
-    "WhemyS-gRitj13CPy3cSnSKNE2Ohgz_zh37EUpy__JA",
-    "_vUWbxhULnWupdRrPobtX6qQj-yPzvLYSigjxHC-2lg"
+    "5fTt3uzYW-Ke6Hiks334JD-gqTPCyS0_pZ9jZyfC_SY",
+    "FYM7RdYZOhMUKf0E-klsVnibw0b1_qcuUlq4dcbL7EY",
+    "GhPyKMbb6cNFhNj8gcDZGx6MG-W8bQL4vgXKBXBNbLQ",
+    "LRey9-q7OPOOZMb3glUI6CpszEbiAh4SbrutU9NmupM",
+    "eEuvZ_wl4sMD5tybhkqvqFu7n_tTpvr6bfR8yNAG608"
   ],
-  "vct": "https://issuer.example.org/identity_credential",
+  "vct": "https://credentials.openid.net/gain-poc-simple-identity-credential",
   "iss": "https://issuer.example.org",
   "iat": 1683000000,
   "exp": 1883000000,
@@ -207,31 +213,31 @@ The following are disclosures belonging to the claims from the above example.
 
 __Claim__ `given_name`:
 
- * SHA-256 Hash: `2S_E-CYrRbnJCgbt5PrrYOat5YsDkte3e_gbr0_LJro`
+ * SHA-256 Hash: `eEuvZ_wl4sMD5tybhkqvqFu7n_tTpvr6bfR8yNAG608`
  * Disclosure:
- `WyJxRmkwekpkdjB4YUtiSndDIiwiZ2l2ZW5fbmFtZSIsIktlbiJd`
- * Contents: `["qFi0zJdv0xaKbJwC","given_name","Ken"]`
-
+ `WyI2d0p6dGQ4Z0NrTTJyalZhIiwiZ2l2ZW5fbmFtZSIsIktlbiJd`
+ * Contents: `["6wJztd8gCkM2rjVa","given_name","Ken"]`
 
 __Claim__ `family_name`:
 
- * SHA-256 Hash: `WhemyS-gRitj13CPy3cSnSKNE2Ohgz_zh37EUpy__JA`
+ * SHA-256 Hash: `FYM7RdYZOhMUKf0E-klsVnibw0b1_qcuUlq4dcbL7EY`
  * Disclosure:
- `WyJsdFhoenVvb0RYYW1FekdOIiwiZmFtaWx5X25hbWUiLCJUYW5ha2EiXQ`
- * Contents: `["ltXhzuooDXamEzGN","family_name","Tanaka"]`
+ `WyJWeGNvR1N1Y2JUanEzdnYxIiwiZmFtaWx5X25hbWUiLCJUYW5ha2EiXQ`
+ * Contents: `["VxcoGSucbTjq3vv1","family_name","Tanaka"]`
 
+__Claim__ `birthdate`:
 
-__Claim__ `is_over_20`:
-
- * SHA-256 Hash: `_vUWbxhULnWupdRrPobtX6qQj-yPzvLYSigjxHC-2lg`
+ * SHA-256 Hash: `5fTt3uzYW-Ke6Hiks334JD-gqTPCyS0_pZ9jZyfC_SY`
  * Disclosure:
- `WyJ6Y0RKSXdqRUd1Qm9hY0U4IiwiaXNfb3Zlcl8yMCIsdHJ1ZV0`
- * Contents: `["zcDJIwjEGuBoacE8","is_over_20",true]`
+ `WyJZeU1uY2I1MDBTOXdvbUNoIiwiYmlydGhkYXRlIiwiMTk2MS0xMi0wMSJd`
+ * Contents: `["YyMncb500S9womCh","birthdate","1961-12-01"]`
+
+Note that the above example SD-JWT also contains two decoy digests.
 
 The following is a non-normative example of the secured SD-JWT VC containing all the claims and disclosures.
 
 ```
-eyJ0eXAiOiJzZCtqd3QiLCJhbGciOiJFUzI1NiJ9.eyJ2Y3QiOiJodHRwczovL2lzc3Vlci5leGFtcGxlLm9yZy9pZGVudGl0eV9jcmVkZW50aWFsIiwiaXNzIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS5vcmciLCJpYXQiOjE2ODMwMDAwMDAsImV4cCI6MTg4MzAwMDAwMCwiX3NkX2FsZyI6InNoYS0yNTYiLCJfc2QiOlsiMlNfRS1DWXJSYm5KQ2didDVQcnJZT2F0NVlzRGt0ZTNlX2dicjBfTEpybyIsIldoZW15Uy1nUml0ajEzQ1B5M2NTblNLTkUyT2hnel96aDM3RVVweV9fSkEiLCJfdlVXYnhoVUxuV3VwZFJyUG9idFg2cVFqLXlQenZMWVNpZ2p4SEMtMmxnIl19.eMu6EOdkwlG0sDgMl3XEzst1Jn3CKHgOzwcG8uqLLln4U8ooWEGYPbXzInFpByK5vDNN_VLgdWbZMxW2lr3bTQ~WyJxRmkwekpkdjB4YUtiSndDIiwiZ2l2ZW5fbmFtZSIsIktlbiJd~WyJsdFhoenVvb0RYYW1FekdOIiwiZmFtaWx5X25hbWUiLCJUYW5ha2EiXQ~WyJ6Y0RKSXdqRUd1Qm9hY0U4IiwiaXNfb3Zlcl8yMCIsdHJ1ZV0~
+eyJ0eXAiOiJzZCtqd3QiLCJhbGciOiJFUzI1NiJ9.eyJ2Y3QiOiJodHRwczovL2NyZWRlbnRpYWxzLm9wZW5pZC5uZXQvZ2Fpbi1wb2Mtc2ltcGxlLWlkZW50aXR5LWNyZWRlbnRpYWwiLCJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlLm9yZyIsImlhdCI6MTY4MzAwMDAwMCwiZXhwIjoxODgzMDAwMDAwLCJfc2RfYWxnIjoic2hhLTI1NiIsImNuZiI6eyJqd2siOnsia3R5IjoiRUMiLCJjcnYiOiJQLTI1NiIsIngiOiJUQ0FFUjE5WnZ1M09IRjRqNFc0dmZTVm9ISVAxSUxpbERsczd2Q2VHZW1jIiwieSI6Ilp4amlXV2JaTVFHSFZXS1ZRNGhiU0lpcnNWZnVlY0NFNnQ0alQ5RjJIWlEifX0sIl9zZCI6WyI1ZlR0M3V6WVctS2U2SGlrczMzNEpELWdxVFBDeVMwX3BaOWpaeWZDX1NZIiwiRllNN1JkWVpPaE1VS2YwRS1rbHNWbmlidzBiMV9xY3VVbHE0ZGNiTDdFWSIsIkdoUHlLTWJiNmNORmhOajhnY0RaR3g2TUctVzhiUUw0dmdYS0JYQk5iTFEiLCJMUmV5OS1xN09QT09aTWIzZ2xVSTZDcHN6RWJpQWg0U2JydXRVOU5tdXBNIiwiZUV1dlpfd2w0c01ENXR5YmhrcXZxRnU3bl90VHB2cjZiZlI4eU5BRzYwOCJdfQ.DEMO_SIGNATURE~WyI2d0p6dGQ4Z0NrTTJyalZhIiwiZ2l2ZW5fbmFtZSIsIktlbiJd~WyJWeGNvR1N1Y2JUanEzdnYxIiwiZmFtaWx5X25hbWUiLCJUYW5ha2EiXQ~WyJZeU1uY2I1MDBTOXdvbUNoIiwiYmlydGhkYXRlIiwiMTk2MS0xMi0wMSJd~
 ```
 
 ## Signing Algorithm
