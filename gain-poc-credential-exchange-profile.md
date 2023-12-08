@@ -211,21 +211,21 @@ The following is a non-normative example of the SD-JWT VC containing only the cl
 
 The following are disclosures belonging to the claims from the above example.
 
-__Claim__ ` given_name `:
+__Claim__ `given_name`:
 
  * SHA-256 Hash: `mIO3775b0cHJbs7BVlAmUjBXBNbf1X65BeFTVxQ8P7k`
  * Disclosure: `WyJZcFlsNUVuRUNCcTd3Ym5MIiwiZ2l2ZW5fbmFtZSIsIktlbiJd`
  * Contents: ["YpYl5EnECBq7wbnL","given_name","Ken"]
 
 
-__Claim__ ` family_name `:
+__Claim__ `family_name`:
 
  * SHA-256 Hash: `RhEyvDLOOmej5-fCAuYCM4NYt9JqFUah2aasijb_eqk`
  * Disclosure: `WyJobGQ1eHN6bnRFNTNKdnB4IiwiZmFtaWx5X25hbWUiLCJUYW5ha2EiXQ`
  * Contents: ["hld5xszntE53Jvpx","family_name","Tanaka"]
 
 
-__Claim__ ` birthdate `:
+__Claim__ `birthdate`:
 
  * SHA-256 Hash: `VIYiRcqKNYV3yv1HTiSMMFLWKXapLKMJEsuGYnvctAA`
  * Disclosure: `WyJiQVZqa1REM1kwazFHdkNNIiwiYmlydGhkYXRlIiwiMTk2MS0xMi0wMSJd`
