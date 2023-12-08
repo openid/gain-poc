@@ -187,11 +187,11 @@ The following is a non-normative example of the SD-JWT VC containing only the cl
 ```json
 {
   "_sd": [
-    "5fTt3uzYW-Ke6Hiks334JD-gqTPCyS0_pZ9jZyfC_SY",
-    "FYM7RdYZOhMUKf0E-klsVnibw0b1_qcuUlq4dcbL7EY",
-    "GhPyKMbb6cNFhNj8gcDZGx6MG-W8bQL4vgXKBXBNbLQ",
-    "LRey9-q7OPOOZMb3glUI6CpszEbiAh4SbrutU9NmupM",
-    "eEuvZ_wl4sMD5tybhkqvqFu7n_tTpvr6bfR8yNAG608"
+    "710q25t-jjW5M6YJVyoOSoNLUZy5EcnB2ROh0qh90BU",
+    "RhEyvDLOOmej5-fCAuYCM4NYt9JqFUah2aasijb_eqk",
+    "VIYiRcqKNYV3yv1HTiSMMFLWKXapLKMJEsuGYnvctAA",
+    "mIO3775b0cHJbs7BVlAmUjBXBNbf1X65BeFTVxQ8P7k",
+    "qy1d_QvBkpQyeS558gDjGwgDTARIlunKDfQJzzLOP2I"
   ],
   "vct": "https://credentials.openid.net/gain-poc-simple-identity-credential",
   "iss": "https://issuer.example.org",
@@ -211,33 +211,32 @@ The following is a non-normative example of the SD-JWT VC containing only the cl
 
 The following are disclosures belonging to the claims from the above example.
 
-__Claim__ `given_name`:
+__Claim__ ` given_name `:
 
- * SHA-256 Hash: `eEuvZ_wl4sMD5tybhkqvqFu7n_tTpvr6bfR8yNAG608`
- * Disclosure:
- `WyI2d0p6dGQ4Z0NrTTJyalZhIiwiZ2l2ZW5fbmFtZSIsIktlbiJd`
- * Contents: `["6wJztd8gCkM2rjVa","given_name","Ken"]`
+ * SHA-256 Hash: `mIO3775b0cHJbs7BVlAmUjBXBNbf1X65BeFTVxQ8P7k`
+ * Disclosure: `WyJZcFlsNUVuRUNCcTd3Ym5MIiwiZ2l2ZW5fbmFtZSIsIktlbiJd`
+ * Contents: ["YpYl5EnECBq7wbnL","given_name","Ken"]
 
-__Claim__ `family_name`:
 
- * SHA-256 Hash: `FYM7RdYZOhMUKf0E-klsVnibw0b1_qcuUlq4dcbL7EY`
- * Disclosure:
- `WyJWeGNvR1N1Y2JUanEzdnYxIiwiZmFtaWx5X25hbWUiLCJUYW5ha2EiXQ`
- * Contents: `["VxcoGSucbTjq3vv1","family_name","Tanaka"]`
+__Claim__ ` family_name `:
 
-__Claim__ `birthdate`:
+ * SHA-256 Hash: `RhEyvDLOOmej5-fCAuYCM4NYt9JqFUah2aasijb_eqk`
+ * Disclosure: `WyJobGQ1eHN6bnRFNTNKdnB4IiwiZmFtaWx5X25hbWUiLCJUYW5ha2EiXQ`
+ * Contents: ["hld5xszntE53Jvpx","family_name","Tanaka"]
 
- * SHA-256 Hash: `5fTt3uzYW-Ke6Hiks334JD-gqTPCyS0_pZ9jZyfC_SY`
- * Disclosure:
- `WyJZeU1uY2I1MDBTOXdvbUNoIiwiYmlydGhkYXRlIiwiMTk2MS0xMi0wMSJd`
- * Contents: `["YyMncb500S9womCh","birthdate","1961-12-01"]`
+
+__Claim__ ` birthdate `:
+
+ * SHA-256 Hash: `VIYiRcqKNYV3yv1HTiSMMFLWKXapLKMJEsuGYnvctAA`
+ * Disclosure: `WyJiQVZqa1REM1kwazFHdkNNIiwiYmlydGhkYXRlIiwiMTk2MS0xMi0wMSJd`
+ * Contents: ["bAVjkTD3Y0k1GvCM","birthdate","1961-12-01"]
 
 Note that the above example SD-JWT also contains two decoy digests.
 
 The following is a non-normative example of the secured SD-JWT VC containing all the claims and disclosures.
 
 ```
-eyJ0eXAiOiJzZCtqd3QiLCJhbGciOiJFUzI1NiJ9.eyJ2Y3QiOiJodHRwczovL2NyZWRlbnRpYWxzLm9wZW5pZC5uZXQvZ2Fpbi1wb2Mtc2ltcGxlLWlkZW50aXR5LWNyZWRlbnRpYWwiLCJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlLm9yZyIsImlhdCI6MTY4MzAwMDAwMCwiZXhwIjoxODgzMDAwMDAwLCJfc2RfYWxnIjoic2hhLTI1NiIsImNuZiI6eyJqd2siOnsia3R5IjoiRUMiLCJjcnYiOiJQLTI1NiIsIngiOiJUQ0FFUjE5WnZ1M09IRjRqNFc0dmZTVm9ISVAxSUxpbERsczd2Q2VHZW1jIiwieSI6Ilp4amlXV2JaTVFHSFZXS1ZRNGhiU0lpcnNWZnVlY0NFNnQ0alQ5RjJIWlEifX0sIl9zZCI6WyI1ZlR0M3V6WVctS2U2SGlrczMzNEpELWdxVFBDeVMwX3BaOWpaeWZDX1NZIiwiRllNN1JkWVpPaE1VS2YwRS1rbHNWbmlidzBiMV9xY3VVbHE0ZGNiTDdFWSIsIkdoUHlLTWJiNmNORmhOajhnY0RaR3g2TUctVzhiUUw0dmdYS0JYQk5iTFEiLCJMUmV5OS1xN09QT09aTWIzZ2xVSTZDcHN6RWJpQWg0U2JydXRVOU5tdXBNIiwiZUV1dlpfd2w0c01ENXR5YmhrcXZxRnU3bl90VHB2cjZiZlI4eU5BRzYwOCJdfQ.DEMO_SIGNATURE~WyI2d0p6dGQ4Z0NrTTJyalZhIiwiZ2l2ZW5fbmFtZSIsIktlbiJd~WyJWeGNvR1N1Y2JUanEzdnYxIiwiZmFtaWx5X25hbWUiLCJUYW5ha2EiXQ~WyJZeU1uY2I1MDBTOXdvbUNoIiwiYmlydGhkYXRlIiwiMTk2MS0xMi0wMSJd~
+eyJ0eXAiOiJ2YytzZC1qd3QiLCJhbGciOiJFUzI1NiJ9.eyJpYXQiOjE2ODMwMDAwMDAsImV4cCI6MTg4MzAwMDAwMCwiY25mIjp7Imp3ayI6eyJrdHkiOiJFQyIsImNydiI6IlAtMjU2IiwieCI6IlRDQUVSMTladnUzT0hGNGo0VzR2ZlNWb0hJUDFJTGlsRGxzN3ZDZUdlbWMiLCJ5IjoiWnhqaVdXYlpNUUdIVldLVlE0aGJTSWlyc1ZmdWVjQ0U2dDRqVDlGMkhaUSJ9fSwiaXNzIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS5vcmciLCJ2Y3QiOiJodHRwczovL2NyZWRlbnRpYWxzLm9wZW5pZC5uZXQvZ2Fpbi1wb2Mtc2ltcGxlLWlkZW50aXR5LWNyZWRlbnRpYWwiLCJfc2QiOlsiNzEwcTI1dC1qalc1TTZZSlZ5b09Tb05MVVp5NUVjbkIyUk9oMHFoOTBCVSIsIlJoRXl2RExPT21lajUtZkNBdVlDTTROWXQ5SnFGVWFoMmFhc2lqYl9lcWsiLCJWSVlpUmNxS05ZVjN5djFIVGlTTU1GTFdLWGFwTEtNSkVzdUdZbnZjdEFBIiwibUlPMzc3NWIwY0hKYnM3QlZsQW1VakJYQk5iZjFYNjVCZUZUVnhROFA3ayIsInF5MWRfUXZCa3BReWVTNTU4Z0RqR3dnRFRBUklsdW5LRGZRSnp6TE9QMkkiXSwiX3NkX2FsZyI6InNoYTI1NiJ9.APaqMkvZiBYwVnStxIernXx0n6FsK4vi9geai3m_aLGehPW_wZgxl_aGW5YlZifDQuoWA8HvPDMHIQ9pYrVSdg~WyJZcFlsNUVuRUNCcTd3Ym5MIiwiZ2l2ZW5fbmFtZSIsIktlbiJd~WyJobGQ1eHN6bnRFNTNKdnB4IiwiZmFtaWx5X25hbWUiLCJUYW5ha2EiXQ~WyJiQVZqa1REM1kwazFHdkNNIiwiYmlydGhkYXRlIiwiMTk2MS0xMi0wMSJd~
 ```
 
 ## Signing Algorithm
