@@ -249,12 +249,32 @@ Issuers, holders and verifiers MUST support P-256 (secp256r1) as a key type with
 
 ## OpenID for Verifiable Credential Issuance
 
-This profile describes two issuance flows, both part of the OID4VCI specification.
+Implementations of this profile
 
-1. Pre-Authorized Code Flow
-2. Authorization Code Flow
+- MUST support the pre-authorization code flow and authorization code flow.
+- MUST support immediate issuance
+- MUST support credential offer for pre-authorized code flow and authorization code flow
+- MAY support wallet initiated credential issuance for authorization code flow
 
-Credentials MUST be issued immediately. At this point in time, batch and deferred issuance is not part of the conformance profile.
+## Credential Offer
+
+- MUST contain credential identifier that references the item in the  `credential_supported` map that matches the credential in section, "Credential Example"
+
+It is recommended that a webpage is provided by Issuers to allow Wallet providers to initiate credential issuance through a credential offer. The webpage:
+
+- MAY contain input for Credential Offer URI.
+- MAY have the option to include pre-authorized code grant
+  - MAY contain possibility to select user pin
+  - MAY input user pin length
+- MAY have the option to include authorization code grant
+
+### Pre-Authorized Code Flow
+
+![](diagrams/gain-poc-oid4vci-pre-auth.png)
+
+### Authorization Code Flow
+
+![](diagrams/gain-poc-oid4vci-auth-code.png)
 
 ## Document History
 
