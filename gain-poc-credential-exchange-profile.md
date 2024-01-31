@@ -154,7 +154,7 @@ Below is a non-normative example of the `cnf` claim.
 
 This section describes how the SD-JWT VC is used in conjunction with OID4VCI.
 
- The [OpenID4VC High Assurance Interoperability Profile with SD-JWT VC](https://openid.github.io/oid4vc-haip-sd-jwt-vc/draft-oid4vc-haip-sd-jwt-vc.html) MUST be adopted. The following sections provide clarification or describe exceptions to the aforementioned profile.
+ The [OpenID4VC High Assurance Interoperability Profile with SD-JWT VC](https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-sd-jwt-vc-1_0-00.html) MUST be adopted. The following sections provide clarification or describe exceptions to the aforementioned profile.
 
 ### Credential Example
 
@@ -258,7 +258,7 @@ Implementations of this profile
 
 ## Credential Offer
 
-- MUST contain credential identifier that references the item in the  `credential_supported` map that matches the credential in section, "Credential Example"
+- MUST contain credential identifier that references the item in the `credential_supported` map that matches the credential in section, "Credential Example"
 
 It is recommended that a webpage is provided by Issuers to allow Wallet providers to initiate credential issuance through a credential offer. The webpage:
 
@@ -267,6 +267,10 @@ It is recommended that a webpage is provided by Issuers to allow Wallet provider
   - MAY contain possibility to select user pin
   - MAY input user pin length
 - MAY have the option to include authorization code grant
+
+## Token Endpoint
+
+Wallets can send attestation for client authentication, but these can be ignored by the Issuer.
 
 ### Pre-Authorized Code Flow
 
@@ -277,6 +281,11 @@ It is recommended that a webpage is provided by Issuers to allow Wallet provider
 ![](diagrams/gain-poc-oid4vci-auth-code.png)
 
 ## Document History
+
+-01
+
+- Add sequence diagrams for authorization code flow and pre-authorized code flow
+- Updated link to OpenIDVC HAIP
 
 -00
 

@@ -26,8 +26,8 @@ sequenceDiagram
   OWA-->>-HW: 200 OpenID Credential Issuer Metadata
   HW->>+OWA: GET /.well-known/jwt-issuer
   OWA-->>-HW: 200 OpenID Issuer Signing Key Metadata
-  HW->>+OWA: GET /.well-known/openid-configuration
-  OWA-->>-HW: 200 OpenID Authorization Server Metadata
+  HW->>+OWA: GET /.well-known/oauth-authorization-server
+  OWA-->>-HW: 200 OAuth Authorization Server Metadata
 
   Note over HW,OWA: Authorization request
   HW->>HW: Create PKCE code verifier
@@ -48,4 +48,5 @@ sequenceDiagram
   Note over HW,OWA: Credential request
   HW->>+OWA: POST /credential<br>{access_token, credential_definition, format, proof}
   OWA-->>-HW: 200 Credential Response<br>{format, credential, c_nonce, c_nonce_expires_in}
+  HW->>HW: Verify credential
   HW->>HW: Store credential
