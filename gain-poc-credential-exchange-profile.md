@@ -154,7 +154,7 @@ Below is a non-normative example of the `cnf` claim.
 
 This section describes how the SD-JWT VC is used in conjunction with OID4VCI.
 
- The [OpenID4VC High Assurance Interoperability Profile with SD-JWT VC](https://openid.github.io/oid4vc-haip-sd-jwt-vc/draft-oid4vc-haip-sd-jwt-vc.html) MUST be adopted. The following sections provide clarification or describe exceptions to the aforementioned profile.
+ The [OpenID4VC High Assurance Interoperability Profile with SD-JWT VC](https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-sd-jwt-vc-1_0-00.html) MUST be adopted. The following sections provide clarification or describe exceptions to the aforementioned profile.
 
 ### Credential Example
 
@@ -249,14 +249,43 @@ Issuers, holders and verifiers MUST support P-256 (secp256r1) as a key type with
 
 ## OpenID for Verifiable Credential Issuance
 
-This profile describes two issuance flows, both part of the OID4VCI specification.
+Implementations of this profile
 
-1. Pre-Authorized Code Flow
-2. Authorization Code Flow
+- MUST support the pre-authorization code flow and authorization code flow.
+- MUST support immediate issuance
+- MUST support credential offer for pre-authorized code flow and authorization code flow
+- MAY support wallet initiated credential issuance for authorization code flow
 
-Credentials MUST be issued immediately. At this point in time, batch and deferred issuance is not part of the conformance profile.
+## Credential Offer
+
+- MUST contain credential identifier that references the item in the `credential_supported` map that matches the credential in section, "Credential Example"
+
+It is recommended that a webpage is provided by Issuers to allow Wallet providers to initiate credential issuance through a credential offer. The webpage:
+
+- MAY contain input for Credential Offer URI.
+- MAY have the option to include pre-authorized code grant
+  - MAY contain possibility to select user pin
+  - MAY input user pin length
+- MAY have the option to include authorization code grant
+
+## Token Endpoint
+
+Wallets can send attestation for client authentication, but these can be ignored by the Issuer.
+
+### Pre-Authorized Code Flow
+
+![](diagrams/gain-poc-oid4vci-pre-auth.png)
+
+### Authorization Code Flow
+
+![](diagrams/gain-poc-oid4vci-auth-code.png)
 
 ## Document History
+
+-01
+
+- Add sequence diagrams for authorization code flow and pre-authorized code flow
+- Updated link to OpenIDVC HAIP
 
 -00
 
